@@ -1,4 +1,4 @@
-# Tokyo Olympics Data Engineering Project | Azure Databricks & PySpark
+# Tokyo Olympics Data Engineering Project
 
 ## Project Overview
 
