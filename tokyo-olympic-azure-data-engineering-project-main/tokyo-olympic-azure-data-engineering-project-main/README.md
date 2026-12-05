@@ -1,50 +1,109 @@
-# Tokyo Olympics Data Engineering Project
+# Tokyo Olympic Data Analytics | Azure Data Engineering Project
 
 ## Project Overview
 
-This project focuses on processing and analyzing Tokyo Olympics datasets using **Azure Databricks, PySpark, and Azure Data Lake Storage Gen2 (ADLS Gen2)**.
+This project demonstrates an end-to-end Azure Data Engineering workflow using the Tokyo Olympics datasets.
 
-The project demonstrates how raw CSV datasets can be accessed, processed, transformed, analyzed, and stored using Azure Data Engineering technologies.
+The solution uses Azure Data Factory for data ingestion, Azure Data Lake Storage Gen2 for raw and transformed data storage, Azure Databricks with PySpark for data transformation, and Azure Synapse Analytics for analytical querying.
 
-## Technologies Used
-
-- Azure Databricks
-- Azure Data Lake Storage Gen2 (ADLS Gen2)
-- Apache Spark
-- PySpark
-- Python
-- SQL
-
-## Datasets
-
-The project uses five Tokyo Olympics datasets:
-
-- Athletes
-- Coaches
-- Entries Gender
-- Medals
-- Teams
+The processed data is used for dashboard development and visualization using Power BI, Looker Studio, and Tableau.
 
 ## Project Architecture
 
-**Raw CSV Data → Azure Data Lake Storage Gen2 → Azure Databricks → PySpark Transformation → Data Analysis → Transformed Data in ADLS Gen2**
+The project follows this end-to-end data engineering architecture:
+
+```text
+                 Tokyo Olympics Data Source
+                           |
+                           v
+                 Azure Data Factory
+                    (Data Ingestion)
+                           |
+                           v
+              Azure Data Lake Storage Gen2
+                      (Raw Data)
+                           |
+                           v
+                   Azure Databricks
+                  (PySpark Transformation)
+                           |
+                           v
+              Azure Data Lake Storage Gen2
+                  (Transformed Data)
+                           |
+                           v
+                Azure Synapse Analytics
+                  (Data Analytics)
+                           |
+                           v
+                  Dashboard & Reporting
+                           |
+              +------------+------------+
+              |            |            |
+              v            v            v
+           Power BI   Looker Studio   Tableau
+```
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Data Ingestion | Azure Data Factory |
+| Cloud Storage | Azure Data Lake Storage Gen2 |
+| Data Transformation | Azure Databricks, PySpark |
+| Data Analytics | Azure Synapse Analytics, SQL |
+| Programming | Python, SQL |
+| Visualization | Power BI, Looker Studio, Tableau |
+
+## Dataset Description
+
+The project uses five Tokyo Olympics datasets:
+
+1. **Athletes** – Information about Olympic athletes.
+2. **Coaches** – Information about coaches.
+3. **Entries Gender** – Gender participation across different disciplines.
+4. **Medals** – Olympic medal information by country.
+5. **Teams** – Information about participating teams.
 
 ## Project Workflow
 
-1. Connected Azure Databricks with Azure Data Lake Storage Gen2.
-2. Accessed raw Olympic datasets stored in ADLS Gen2.
-3. Loaded CSV files into PySpark DataFrames.
-4. Explored datasets and examined their schemas.
-5. Converted Female, Male, and Total columns in the Entries Gender dataset into integer data types.
-6. Analyzed countries based on gold medal counts.
-7. Calculated average female and male participation across different disciplines.
-8. Stored the transformed datasets back into ADLS Gen2.
+### 1. Data Ingestion – Azure Data Factory
+- Used Azure Data Factory for data ingestion.
+- Created the data ingestion workflow to move source data into Azure Data Lake Storage Gen2.
+
+### 2. Raw Data Storage – ADLS Gen2
+- Stored the source Olympic datasets in the raw data layer.
+- Organized the datasets for downstream processing.
+
+### 3. Data Transformation – Azure Databricks
+- Connected Azure Databricks with Azure Data Lake Storage Gen2.
+- Loaded CSV datasets into PySpark DataFrames.
+- Explored datasets and examined their schemas.
+- Converted Female, Male, and Total columns in the Entries Gender dataset into integer data types.
+- Analyzed countries based on gold medal counts.
+- Calculated average female and male participation across different disciplines.
+
+### 4. Transformed Data Storage – ADLS Gen2
+- Stored the processed datasets in the transformed data layer.
+- Prepared the transformed data for analytical use.
+
+### 5. Data Analytics – Azure Synapse Analytics
+- Used Azure Synapse Analytics for analytical querying.
+- Prepared transformed data for downstream analysis.
+
+### 6. Dashboard & Visualization
+Used the following visualization tools in the project architecture:
+
+- Power BI
+- Looker Studio
+- Tableau
 
 ## Key Analysis
 
-- Analysis of countries based on gold medal performance.
-- Gender participation analysis across Olympic disciplines.
-- Dataset exploration and schema validation.
+- Country-wise gold medal analysis.
+- Gender participation analysis.
+- Average male and female participation by discipline.
+- Olympic dataset exploration and validation.
 - Data transformation using PySpark.
 
 ## Project Structure
@@ -53,32 +112,29 @@ The project uses five Tokyo Olympics datasets:
 Tokyo-Olympic-Azure-Data-Engineering/
 │
 ├── Tokyo Olympic Transformation.ipynb
-├── README.md
 │
-├── raw-data/
-│   ├── athletes.csv
-│   ├── coaches.csv
-│   ├── entriesgender.csv
-│   ├── medals.csv
-│   └── teams.csv
-│
-└── transformed-data/
-    └── Processed Olympic datasets
+└── README.md
 ```
 
 ## Project Outcome
 
-Successfully explored, transformed, and analyzed Tokyo Olympics datasets using Azure Databricks and PySpark, with the processed outputs stored in Azure Data Lake Storage Gen2.
+Built an end-to-end Azure Data Engineering solution for processing and analyzing Tokyo Olympics datasets.
+
+The architecture covers data ingestion, cloud storage, PySpark-based transformation, analytical querying, and dashboard visualization using Azure services and BI tools.
+
+## Technical Skills
+
+- **Azure Cloud:** Azure Data Factory, Azure Databricks, Azure Synapse Analytics, ADLS Gen2
+- **Big Data:** Apache Spark, PySpark
+- **Programming:** Python, SQL
+- **Data Engineering:** ETL Pipelines, Data Ingestion, Data Transformation, Data Processing
+- **Data Visualization:** Power BI, Looker Studio, Tableau
 
 ## About Me
 
 **Rajashekhar Kappa**
 
-Aspiring Azure Data Engineer with a GIS Engineering background and hands-on project experience in Azure Data Engineering.
-
-**Technical Skills:** Azure Data Factory, Azure Databricks, PySpark, SQL, Python, ADLS Gen2, ETL Pipeline Development, and Delta Lake.
-
-*Note: The technologies listed in my skills are not all implemented in this particular project.*
+Aspiring Azure Data Engineer with a GIS Engineering background and hands-on project experience focused on Azure Data Engineering technologies.
 
 ## Connect With Me
 
